@@ -1,11 +1,6 @@
 import React, { useState } from 'react';
-import './TipCalculator.css';
 
-interface TipCalculatorProps {
-  billAmount: number;
-  taxRate: number;
-  tipPercentage: number;
-}
+const tipPercentage = 15;
 
 const TipCalculator = () => {
   const [customTip, setCustomTip] = useState<number | null>(null);
@@ -27,7 +22,7 @@ const TipCalculator = () => {
         <h2>Tip Calculator</h2>
         <input
           type="number"
-          value={customTip}
+          value={customTip ?? ''}
           onChange={handleCustomTipChange}
           placeholder="Enter custom tip percentage (in percent)"
         />
@@ -42,7 +37,7 @@ const TipCalculator = () => {
       <p>Custom Tip: {customTip}%</p>
       <input
         type="number"
-        value={customTip}
+        value={customTip ?? ''}
         onChange={handleCustomTipChange}
         placeholder="Enter custom tip percentage (in percent)"
       />
