@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './TipCalculator.css';
 
 interface TipCalculatorProps {
   billAmount: number;
@@ -7,7 +6,11 @@ interface TipCalculatorProps {
   tipPercentage: number;
 }
 
-const TipCalculator = () => {
+const TipCalculator = ({
+  billAmount = 100,
+  taxRate = 8,
+  tipPercentage = 15,
+}: Partial<TipCalculatorProps>) => {
   const [customTip, setCustomTip] = useState<number | null>(null);
 
   const calculateTotal = (billAmount: number, taxRate: number, customTip: number | null) => {
@@ -27,11 +30,11 @@ const TipCalculator = () => {
         <h2>Tip Calculator</h2>
         <input
           type="number"
-          value={customTip}
+          value={customTip ?? ''}
           onChange={handleCustomTipChange}
           placeholder="Enter custom tip percentage (in percent)"
         />
-        <button onClick={() => console.log(calculateTotal(100, 8, customTip))}>Calculate Total</button>
+        <button onClick={() => console.log(calculateTotal(billAmount, taxRate, customTip))}>Calculate Total</button>
       </div>
     );
   }
@@ -46,7 +49,7 @@ const TipCalculator = () => {
         onChange={handleCustomTipChange}
         placeholder="Enter custom tip percentage (in percent)"
       />
-      <button onClick={() => console.log(calculateTotal(100, 8, customTip))}>Calculate Total</button>
+      <button onClick={() => console.log(calculateTotal(billAmount, taxRate, customTip))}>Calculate Total</button>
     </div>
   );
 };
